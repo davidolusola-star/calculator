@@ -1,0 +1,225 @@
+*,*::before,*::after{
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: normal;
+}
+
+body{
+    margin: 0%;
+    padding: 0%;
+    background: linear-gradient(to bottom, rgb(20, 65, 109), rgb(2, 177, 247), rgb(2, 177, 247), rgb(2, 177, 247), hsl(120, 71%, 87%), hsl(120, 71%, 87%),  rgb(20, 65, 109), rgb(20, 65, 109));
+}
+
+.calculator{
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    min-height: 100vh;
+    grid-template-rows: minmax(70px ,auto) repeat(5, 60px);
+    grid-template-columns: repeat(4, 60px);
+}
+
+.calculator > button{
+    cursor: pointer;
+    font-size: 1.5rem;
+    border: 1px solid white;
+    outline: none;
+  touch-action: manipulation;
+    color: azure;
+    background-color: hsla(192, 74%, 43%, 0.74);
+}
+
+.calculator> button:hover{
+    background-color: hsl(357, 87%, 37%);
+}
+
+.span-two{
+    grid-column: span 2;
+}
+
+.output{
+   grid-column: 1 / -1;
+   background: linear-gradient(to right, rgba(38, 104, 192, .75), rgba(43, 190, 247, .75));
+   display: flex;
+   align-items: flex-end;
+   flex-direction: column;
+   justify-content: space-around;
+   padding: 10px;
+   word-wrap: break-word;
+   word-break: break-all;
+}
+.output .previous {
+    color: hsl(118, 87%, 90%);
+    font-size: 1.7rem;
+}
+.output .current{
+    color: hsl(118, 87%, 100%);
+    font-size: 2.0rem;
+}
+#date {
+    position: absolute;
+  font-size: 2rem;
+  top: 0%;
+  left: 0%;
+  color: #b91e59;
+  padding: 5px;
+  line-height: 1.2;
+}
+#time{
+     position: absolute;
+  font-size: 2rem;
+  top: 12%;
+  left: 0%;
+  color: #b91e59;
+  padding: 5px;
+  line-height: 1.2;   
+}
+.fade {
+    position: absolute;
+  font-size: 2.5rem;
+  left: 37%;
+  background-color: #0f11104d;
+  color: #1bc5b7;
+  padding: 5px;
+  line-height: 1.2;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.fade.show {
+  opacity: 1;
+}
+
+.fade.hide {
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+#greeting {
+  opacity: 0;
+  transition: opacity 1s ease, color 3s ease;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+  color: royalblue;
+}
+
+#greeting.show {
+  opacity: 1;
+  color: skyblue;
+  animation: colorChange 15s linear forwards;
+}
+
+#greeting.hide {
+  opacity: 0;
+}
+
+/* Color changing animation */
+@keyframes colorChange {
+  0% { color:  #287ed4;}
+  5% { color: #1bc5b7;}
+  10% { color:  #287ed4;}
+  15% { color: #1bc5b7;}
+  20% { color: #287ed4;}
+  25% { color: #1bc5b7;}
+  30% { color: #287ed4;}
+  35% { color: #1bc5b7;}
+  40% { color: #287ed4;}
+  45% { color: #1bc5b7;}
+  50% { color: #287ed4;}
+  55% { color: #1bc5b7;}
+  60% { color: #287ed4;}
+  65% { color: #1bc5b7;}
+  70% { color: #287ed4;}
+  75% { color: #1bc5b7;}
+  80% { color: #287ed4;}
+  85% { color: #1bc5b7;}
+  90% { color: #287ed4;}
+  95% { color: #1bc5b7;}
+  100% { color: #287ed4;}
+  }
+
+/* largelaptop */
+@media(max-width:1200px){
+  .calculator{
+    grid-template-rows: minmax(80px, auto) repeat(5, 80px );
+  grid-template-columns: repeat(4, 80px);
+  }
+}
+/* Tablets */
+@media(max-width:900px){
+  .calculator{
+    grid-template-rows: minmax(70px, auto) repeat(5, 70px );
+  grid-template-columns: repeat(4, 70px);
+  }
+  .calculator>button{
+    font-size: 1.3rem;
+  }
+  .output.current{
+    font-size: 1.6rem;
+  }
+  
+  .output.previous{
+    font-size: 1.5rem;
+  }
+}
+/* mobile phone */
+@media(max-width:600px){
+  body{
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+  .calculator{
+    grid-template-rows: minmax(60px, auto) repeat(5, 60px );
+  grid-template-columns: repeat(4, 60px);
+  width: 95%;
+  }
+  .calculator>button{
+    font-size: 1.2rem;
+  }
+  .output.current{
+    font-size: 1.4rem;
+  }
+  
+  .output.previous{
+    font-size: 1.3rem;
+  }
+
+  #date{
+    font-size: 1rem;
+  }
+ #time{
+    font-size: 1rem;
+  }
+  .fade{
+    font-size: 1.2rem;
+  }
+}
+/* mobile small phone */
+@media(max-width:400px){
+  .calculator{
+    grid-template-rows: minmax(50px, auto) repeat(5, 50px );
+  grid-template-columns: repeat(4, 50px);
+  }
+  .calculator>button{
+    font-size: 1rem;
+  }
+  .output.current{
+    font-size: 1.1rem;
+  }
+  
+  .output.previous{
+    font-size: 1rem;
+  }
+
+  #date{
+    font-size: 0.8rem;
+  }
+ #time{
+    font-size: 0.8rem;
+  }
+
+  .fade{
+    font-size: 1rem;
+  }
+}
